@@ -219,6 +219,16 @@ All CC:T peripheral logs are prefixed with `[MTR-CCT]` for easy filtering:
 - Lua function calls from ComputerCraft
 - Peripheral registration events
 
+### Self-Connecting Rails
+
+Rail nodes that lay their own rails when a structure places them (user docs in `README.md`). Independent of CC: Tweaked.
+
+- `block/BlockSelfConnectingNode.java`: the block. Its block entity stores the rails as text relative to the node. `turn` and `mirrored` in the block state record how a structure was turned, because structures don't change block entity contents.
+- `data/SelfConnectingRails.java`: once a second, lays the rails of newly placed nodes, then joins open ends. Server thread only.
+- `data/SelfConnectingRailLink.java` (text format, turning) and `data/SelfConnectingRailEnd.java` (which ends may join) don't need a running game and are covered by `SelfConnectingRailTest`.
+- `item/ItemRailModifier.java` tells the nodes when a player connects or removes a rail.
+- A block entity counts as newly placed when its data has no `x` (structures and `/clone` leave it out) or `saved_at` doesn't match its position.
+
 ### In-Mod Log Watcher (`/mtr watcher`)
 
 Ships **inside the mod** (`fabric/src/main/java/org/mtr/mod/watcher/`) so bug reports reach the fork

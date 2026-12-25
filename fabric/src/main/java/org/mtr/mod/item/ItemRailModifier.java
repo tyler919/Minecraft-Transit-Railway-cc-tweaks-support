@@ -13,6 +13,7 @@ import org.mtr.mapping.mapper.SlabBlockExtension;
 import org.mtr.mod.Init;
 import org.mtr.mod.block.BlockNode;
 import org.mtr.mod.data.RailType;
+import org.mtr.mod.data.SelfConnectingRails;
 import org.mtr.mod.generated.lang.TranslationProvider;
 import org.mtr.mod.packet.PacketDeleteData;
 import org.mtr.mod.packet.PacketUpdateData;
@@ -68,6 +69,7 @@ public class ItemRailModifier extends ItemNodeModifierBase {
 				world.setBlockState(posStart, stateStart.with(new Property<>(BlockNode.IS_CONNECTED.data), true));
 				world.setBlockState(posEnd, stateEnd.with(new Property<>(BlockNode.IS_CONNECTED.data), true));
 				PacketUpdateData.sendDirectlyToServerRail(ServerWorld.cast(world), rail);
+				SelfConnectingRails.onConnect(world, posStart, posEnd, railType, isOneWay);
 			} else if (player != null) {
 				player.sendMessage(TranslationProvider.GUI_MTR_INVALID_ORIENTATION.getText(), true);
 			}
@@ -77,6 +79,7 @@ public class ItemRailModifier extends ItemNodeModifierBase {
 	@Override
 	protected void onRemove(World world, BlockPos posStart, BlockPos posEnd, @Nullable ServerPlayerEntity player) {
 		PacketDeleteData.sendDirectlyToServerRailId(ServerWorld.cast(world), TwoPositionsBase.getHexId(Init.blockPosToPosition(posStart), Init.blockPosToPosition(posEnd)));
+		SelfConnectingRails.onRemove(world, posStart, posEnd);
 	}
 
 	@Nullable
@@ -179,6 +182,7 @@ public class ItemRailModifier extends ItemNodeModifierBase {
 		world.setBlockState(posStart, stateStart.with(new Property<>(BlockNode.IS_CONNECTED.data), true));
 		world.setBlockState(posEnd, stateEnd.with(new Property<>(BlockNode.IS_CONNECTED.data), true));
 		PacketUpdateData.sendDirectlyToServerRail(ServerWorld.cast(world), rail);
+		SelfConnectingRails.onConnect(world, posStart, posEnd, railType, isOneWay);
 		compoundTag.remove(TAG_POS);
 		compoundTag.remove(TAG_TRANSPORT_MODE);
 		return ActionResult.SUCCESS;

@@ -30,6 +30,7 @@ import org.mtr.mod.config.Config;
 import org.mtr.mod.data.ArrivalsCacheServer;
 import org.mtr.mod.data.DataTerminalCache;
 import org.mtr.mod.data.RailActionModule;
+import org.mtr.mod.data.SelfConnectingRails;
 import org.mtr.mod.generated.lang.TranslationProvider;
 import org.mtr.mod.packet.*;
 import org.mtr.mod.servlet.MinecraftOperationProcessor;
@@ -207,6 +208,7 @@ public final class Init implements Utilities {
 		REGISTRY.eventRegistry.registerServerStarted(minecraftServer -> {
 			// Start up the backend
 			RAIL_ACTION_MODULES.clear();
+			SelfConnectingRails.clear();
 			WORLD_ID_LIST.clear();
 			MinecraftServerHelper.iterateWorlds(minecraftServer, serverWorld -> {
 				RAIL_ACTION_MODULES.put(serverWorld, new RailActionModule(serverWorld));
@@ -295,6 +297,7 @@ public final class Init implements Utilities {
 			if (railActionModule != null) {
 				railActionModule.tick();
 			}
+			SelfConnectingRails.tick(serverWorld);
 
 			if (main != null) {
 				final String dimension = getWorldId(new World(serverWorld.data));

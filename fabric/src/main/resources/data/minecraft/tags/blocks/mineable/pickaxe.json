@@ -2,6 +2,7 @@
 	"replace": false,
 	"values": [
 		"mtr:rail",
+		"mtr:self_connecting_rail",
 		"mtr:boat_node",
 		"mtr:cable_car_node_lower",
 		"mtr:cable_car_node_upper",

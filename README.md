@@ -29,6 +29,34 @@ Use cases include:
 
 ---
 
+## Self-Connecting Rails
+
+Rails aren't blocks, so a structure file can't hold them: after placing a station you normally have to connect every rail node by hand. The **Self-Connecting Rail Node** (`mtr:self_connecting_rail`) fixes that.
+
+1. Build a piece (a station, a bridge, a stretch of track) with self-connecting nodes instead of normal ones, and connect them with the normal rail connectors.
+2. Save it with a structure block.
+3. Place it anywhere, turned or mirrored if you like. About a second later its rails are back, and every open end joins the open end of the piece next to it.
+
+Good to know:
+
+- Platform, siding, turn-back, one-way and speed limit are remembered. Rail styles, custom rail shapes and signal colours are not.
+- Two open ends join if they point at each other, are at most 32 blocks apart, and trains can go through. Curves up to 90 degrees are fine. The closest ends join first.
+- The new rail takes the lower speed limit of the two pieces (80 km/h between two platforms).
+- The order doesn't matter: a piece placed between two joined pieces replaces the long rail between them.
+- At least one of the two pieces must be newly placed. Deleting a piece leaves a hole, and placing another one there joins it again.
+- Nodes placed by hand don't join each other. Normal rail nodes are never joined automatically.
+- Everyone who joins the world needs this fork.
+
+Structure files can also be written by a script. Each node needs a block entity with the rails it has, seen from that node:
+
+```
+{id: "mtr:self_connecting_rail", rails: "0,0,45,PLATFORM,80,80;-3,0,-20,NORMAL,60,0"}
+```
+
+Every rail is `x,y,z,TYPE,speed out,speed in`: where the other end is, then `NORMAL`, `PLATFORM`, `SIDING` or `TURN_BACK`, then the speed limits in both directions (`0` = closed). List each rail on both of its nodes, and keep `turn=0,mirrored=false` in the block state.
+
+---
+
 ## Available Peripherals
 
 | Peripheral Type | MTR Block | Description |

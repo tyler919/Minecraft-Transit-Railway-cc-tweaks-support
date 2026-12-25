@@ -30,6 +30,7 @@ public final class Blocks {
 
 		// Nodes
 		RAIL_NODE = registerBlockWithBlockItem(new Identifier(Init.MOD_ID, "rail"), () -> new Block(new BlockNode(TransportMode.TRAIN)), CreativeModeTabs.CORE);
+		SELF_CONNECTING_RAIL = registerBlockWithBlockItem(new Identifier(Init.MOD_ID, "self_connecting_rail"), () -> new Block(new BlockSelfConnectingNode()), CreativeModeTabs.CORE);
 		BOAT_NODE = registerBlock(new Identifier(Init.MOD_ID, "boat_node"), () -> new Block(new BlockNode(TransportMode.BOAT)));
 		CABLE_CAR_NODE_LOWER = registerBlockWithBlockItem(new Identifier(Init.MOD_ID, "cable_car_node_lower"), () -> new Block(new BlockNode.BlockContinuousMovementNode(false, false)), CreativeModeTabs.CORE);
 		CABLE_CAR_NODE_UPPER = registerBlockWithBlockItem(new Identifier(Init.MOD_ID, "cable_car_node_upper"), () -> new Block(new BlockNode.BlockContinuousMovementNode(true, false)), CreativeModeTabs.CORE);
@@ -331,6 +332,7 @@ public final class Blocks {
 	public static final BlockRegistryObject PSD_GLASS_END_2;
 	public static final BlockRegistryObject PSD_TOP;
 	public static final BlockRegistryObject RAIL_NODE;
+	public static final BlockRegistryObject SELF_CONNECTING_RAIL;
 	public static final BlockRegistryObject RAILWAY_SIGN_2_EVEN;
 	public static final BlockRegistryObject RAILWAY_SIGN_2_ODD;
 	public static final BlockRegistryObject RAILWAY_SIGN_3_EVEN;

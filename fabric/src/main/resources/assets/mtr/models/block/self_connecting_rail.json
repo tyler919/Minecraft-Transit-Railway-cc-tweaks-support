@@ -1,0 +1,6 @@
+{
+	"parent": "mtr:block/rail_node",
+	"textures": {
+		"particle": "block/lime_concrete"
+	}
+}
